@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Registry Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-page="dashboard">
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">JR</div><div><strong>Job Registry</strong><small>PostgreSQL Data System</small></div></div>
+    <nav class="nav">
+      <a data-page="dashboard" href="/interface">Dashboard <span>⌂</span></a>
+      <a data-page="applications" href="/interface/applications">Applications <span>→</span></a>
+      <a data-page="jobs" href="/interface/jobs">Jobs & Companies <span>→</span></a>
+      <a data-page="people" href="/interface/people">Users & Interviews <span>→</span></a>
+      <a href="/docs" target="_blank">Swagger API <span>↗</span></a>
+    </nav>
+    <div class="sidebar-footer">Designed for real internal users: create master data first, then register applications and interviews.</div>
+  </aside>
+
+  <main class="content">
+    <div class="topbar">
+      <div>
+        <p class="eyebrow">Operational overview</p>
+        <h1>Job Application Registration Dashboard</h1>
+        <p>Review historical data, inspect trends, and jump into the workflow to add multiple related records.</p>
+      </div>
+      <div class="actions"><button id="refreshDashboard" class="secondary">Refresh dashboard</button><a class="btn" href="/interface/applications">Register application</a></div>
+    </div>
+
+    <section class="metrics" id="metrics"></section>
+
+    <div class="grid" style="margin-top:18px">
+      <section class="card span-12">
+        <h2>Recommended workflow</h2>
+        <div class="workflow">
+          <div class="step"><strong>1. Create people</strong><span class="help">Add internal users who register data.</span></div>
+          <div class="step"><strong>2. Create companies</strong><span class="help">Register the organizations offering jobs.</span></div>
+          <div class="step"><strong>3. Create jobs</strong><span class="help">Attach each job to a company.</span></div>
+          <div class="step"><strong>4. Track applications</strong><span class="help">Register status changes and interviews.</span></div>
+        </div>
+      </section>
+
+      <section class="card span-6">
+        <h2>Applications by status</h2>
+        <div class="table-wrap"><table><thead><tr><th>Status</th><th>Total</th></tr></thead><tbody id="statusRows"></tbody></table></div>
+      </section>
+      <section class="card span-6">
+        <h2>Top companies</h2>
+        <div class="table-wrap"><table><thead><tr><th>Company</th><th>Applications</th></tr></thead><tbody id="companyRows"></tbody></table></div>
+      </section>
+      <section class="card span-12">
+        <h2>Recent applications</h2>
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Candidate/User</th><th>Job</th><th>Status</th><th>Source</th><th>Updated</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+      </section>
+      <section class="card span-12">
+        <h2>Raw analytics response</h2>
+        <pre id="analyticsRaw" class="output">Loading...</pre>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<dialog id="editModal" class="modal"><header><strong id="modalTitle">Edit</strong><button id="closeModal" class="secondary small">Close</button></header><div id="modalBody" class="body"></div></dialog>
+<script src="/static/common.js"></script>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>
